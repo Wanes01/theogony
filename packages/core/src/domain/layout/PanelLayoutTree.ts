@@ -1,14 +1,12 @@
 import type {
   Axis,
-  GroupId,
   GroupNode,
   LayoutNode,
-  PanelId,
   PanelNode,
   PanelView,
 } from "@core/domain/layout/types";
 import { IllegalArgumentError, IllegalStateError } from "@core/errors";
-import { newGroupId, newPanelId } from "@core/ids";
+import { newGroupId, newPanelId, type GroupId, type PanelId } from "@core/ids";
 import {
   clearSlaveReferences,
   collapseGroup,

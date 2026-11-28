@@ -1,14 +1,13 @@
 import { describe, expect, it } from "vitest";
 import type {
   Axis,
-  GroupId,
   GroupNode,
   LayoutNode,
-  PanelId,
   PanelNode,
 } from "@core/domain/layout/types";
 import { IllegalArgumentError, IllegalStateError } from "@core/errors";
 import PanelLayoutTree, { type IdGenerators } from "./PanelLayoutTree";
+import type { GroupId, PanelId } from "@core/ids";
 
 // -- Fixtures --
 

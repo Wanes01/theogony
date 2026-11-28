@@ -6,8 +6,9 @@ import {
   useState,
 } from "react";
 import PanelLayoutTree from "@core/domain/layout/PanelLayoutTree";
-import type { Axis, GroupId, PanelId } from "@core/domain/layout/types";
+import type { Axis } from "@core/domain/layout/types";
 import { LayoutNodeView } from "./LayoutNodeView";
+import type { GroupId, PanelId } from "@core/ids";
 
 /** actions that can be performed on a LayoutNode */
 interface LayoutActions {

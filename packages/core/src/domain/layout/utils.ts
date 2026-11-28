@@ -1,11 +1,10 @@
 import type {
   GroupNode,
   LayoutNode,
-  PanelId,
   PanelNode,
 } from "@core/domain/layout/types";
 import { IllegalArgumentError } from "@core/errors";
-import { newPanelId } from "@core/ids";
+import { newPanelId, type PanelId } from "@core/ids";
 
 /**
  * @throws `IllegalArgumentError` if `size` is not a finite number in the range (0, 100].

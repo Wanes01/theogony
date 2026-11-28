@@ -1,13 +1,11 @@
-// TODO: consider moving these types in the data model
-export type PanelId = `panel-${string}`;
-export type GroupId = `group-${string}`;
-export type WorkspaceId = `workspace-${string}`;
-
-export type StoryId = string;
-export type DocumentId = string;
-export type EntityId = string;
-export type CollectionId = string;
-export type MapId = string;
+import type {
+  CollectionId,
+  DocumentId,
+  EntityId,
+  GroupId,
+  MapId,
+  PanelId,
+} from "@core/ids";
 
 /** The axis followed by a `PanelGroup` */
 export type Axis = "horizontal" | "vertical";
