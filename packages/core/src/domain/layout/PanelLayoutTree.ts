@@ -6,7 +6,7 @@ import type {
   PanelView,
 } from "@core/domain/layout/types";
 import { IllegalArgumentError, IllegalStateError } from "@core/errors";
-import { newGroupId, newPanelId, type GroupId, type PanelId } from "@core/ids";
+import { newId, type GroupId, type PanelId } from "@core/ids";
 import {
   clearSlaveReferences,
   collapseGroup,
@@ -96,7 +96,10 @@ interface PanelLayoutTreeDeps {
 
 export default function PanelLayoutTree({
   root,
-  ids = { newPanelId, newGroupId },
+  ids = {
+    newPanelId: () => newId("panel"),
+    newGroupId: () => newId("group"),
+  },
 }: PanelLayoutTreeDeps = {}): PanelLayoutTree {
   return new PanelLayoutTreeImpl(
     root ?? emptyPanel(100, ids.newPanelId()),

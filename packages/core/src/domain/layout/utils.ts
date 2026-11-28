@@ -4,7 +4,7 @@ import type {
   PanelNode,
 } from "@core/domain/layout/types";
 import { IllegalArgumentError } from "@core/errors";
-import { newPanelId, type PanelId } from "@core/ids";
+import { type PanelId, newId } from "@core/ids";
 
 /**
  * @throws `IllegalArgumentError` if `size` is not a finite number in the range (0, 100].
@@ -25,7 +25,7 @@ export const throwOnIllegalSize = (size: number): void => {
  */
 export const emptyPanel = (
   size: number = 100,
-  id: PanelId = newPanelId(),
+  id: PanelId = newId("panel"),
 ): PanelNode => {
   throwOnIllegalSize(size);
   return { kind: "panel", id, size, view: { type: "empty" } };
