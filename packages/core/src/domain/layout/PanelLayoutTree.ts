@@ -33,6 +33,20 @@ export interface IdGenerators {
  */
 export interface PanelLayoutTree {
   /**
+   * Returns whether a panel can be split along the given axis without
+   * exceeding the limits of the tree:
+   * - if the parent group already follows `axis`, the new panel becomes a
+   *   sibling, so the parent must have fewer than the maximum number of children;
+   * - otherwise the panel is wrapped in a new group, which deepens the tree by
+   *   one level, so the result must not exceed the maximum depth.
+   * @param panelId the id of the panel to split.
+   * @param axis the axis along which the panels would be laid out.
+   * @returns `true` if `splitPanel(panelId, axis)` is allowed, `false` otherwise.
+   * @throws `IllegalArgumentError` if no panel with `panelId` exists in this tree.
+   */
+  canSplitPanel(panelId: PanelId, axis: Axis): boolean;
+
+  /**
    * Splits a panel in two along the given axis. If the parent group already
    * follows `axis` (or the panel is the root and has no parent), the behaviour
    * differs:
@@ -115,8 +129,9 @@ type Position = "before" | "after";
  * allowed panels is small.
  */
 class PanelLayoutTreeImpl implements PanelLayoutTree {
+  private static readonly MAX_TREE_DEPTH = 3;
+  private static readonly MAX_GROUP_CHILDREN = 4;
   private static readonly NEW_PANEL_DEFAULT_SIZE = 50;
-
   private readonly _root: LayoutNode;
   private readonly _ids: IdGenerators;
 
@@ -125,7 +140,26 @@ class PanelLayoutTreeImpl implements PanelLayoutTree {
     this._ids = ids;
   }
 
+  canSplitPanel(panelId: PanelId, axis: Axis): boolean {
+    const panel = this.find<PanelNode>(panelId, "panel");
+    const parent = parentOf(panel);
+
+    if (parent?.node.axis === axis) {
+      return (
+        parent.node.children.length < PanelLayoutTreeImpl.MAX_GROUP_CHILDREN
+      );
+    }
+
+    return panel.ancestors.length < PanelLayoutTreeImpl.MAX_TREE_DEPTH;
+  }
+
   splitPanel(panelId: PanelId, axis: Axis): PanelLayoutTree {
+    if (!this.canSplitPanel(panelId, axis)) {
+      throw new IllegalStateError(
+        `Panel "${panelId}" cannot be split along the ${axis} axis: layout limits reached.`,
+      );
+    }
+
     const panel = this.find<PanelNode>(panelId, "panel");
     const parent = parentOf(panel);
 

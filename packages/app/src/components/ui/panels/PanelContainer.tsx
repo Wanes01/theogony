@@ -13,7 +13,7 @@ interface PanelContainerProps {
 /** A single panel (a leaf in a LayoutPanelTree) */
 export function PanelContainer({ panel }: PanelContainerProps) {
   const popover = usePopover();
-  const { split, deletePanel, isRoot } = useLayoutActions();
+  const { canSplit, split, deletePanel, isRoot } = useLayoutActions();
 
   const { t } = useTranslation("panelActions");
 
@@ -24,15 +24,27 @@ export function PanelContainer({ panel }: PanelContainerProps) {
     },
   ];
 
+  const splitActions: MenuAction[] = [
+    ...(canSplit(panel.id, "horizontal")
+      ? [
+          {
+            label: t("splitVertically"),
+            onClick: () => split(panel.id, "horizontal"),
+          },
+        ]
+      : []),
+    ...(canSplit(panel.id, "vertical")
+      ? [
+          {
+            label: t("splitHorizontally"),
+            onClick: () => split(panel.id, "vertical"),
+          },
+        ]
+      : []),
+  ];
+
   const panelMenuActions: MenuAction[] = [
-    {
-      label: t("splitVertically"),
-      onClick: () => split(panel.id, "horizontal"),
-    },
-    {
-      label: t("splitHorizontally"),
-      onClick: () => split(panel.id, "vertical"),
-    },
+    ...splitActions,
     ...(!isRoot(panel.id) ? forbiddenRootActions : []),
   ];
 

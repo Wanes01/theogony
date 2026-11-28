@@ -12,6 +12,7 @@ import type { GroupId, PanelId } from "@core/ids";
 
 /** actions that can be performed on a LayoutNode */
 interface LayoutActions {
+  canSplit(id: PanelId, axis: Axis): boolean;
   split(id: PanelId, axis: Axis): void;
   resizeGroup(
     groupId: GroupId,
@@ -33,6 +34,10 @@ export function useLayoutActions(): LayoutActions {
 export default function PanelLayout() {
   const [tree, setTree] = useState(() => PanelLayoutTree());
 
+  const canSplit = useCallback(
+    (id: PanelId, axis: Axis) => tree.canSplitPanel(id, axis),
+    [tree],
+  );
   const split = useCallback(
     (id: PanelId, axis: Axis) => setTree((t) => t.splitPanel(id, axis)),
     [],
@@ -52,8 +57,8 @@ export default function PanelLayout() {
   );
 
   const actions = useMemo(
-    () => ({ split, resizeGroup, deletePanel, isRoot }),
-    [split, resizeGroup, deletePanel, isRoot],
+    () => ({ canSplit, split, resizeGroup, deletePanel, isRoot }),
+    [canSplit, split, resizeGroup, deletePanel, isRoot],
   );
 
   return (
