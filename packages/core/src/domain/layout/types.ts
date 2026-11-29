@@ -1,26 +1,8 @@
-import type {
-  CollectionId,
-  DocumentId,
-  EntityId,
-  GroupId,
-  MapId,
-  PanelId,
-} from "@core/ids";
+import type { GroupId, PanelId } from "@core/ids";
+import type { PanelView } from "@core/domain/panel/types";
 
 /** The axis followed by a `PanelGroup` */
 export type Axis = "horizontal" | "vertical";
-
-/** The type of view that populates a `PanelNode` */
-export type PanelView =
-  | { type: "empty" }
-  | { type: "document"; documentId: DocumentId }
-  | { type: "entity"; entityId: EntityId }
-  | { type: "collection"; collectionId: CollectionId }
-  | { type: "gallery" }
-  | { type: "documentIndex" } // TODO: make the document index a fixed panel?
-  | { type: "timeline" }
-  | { type: "graph" }
-  | { type: "map"; mapId: MapId };
 
 // -- Panel tree layout --
 interface BaseNode {

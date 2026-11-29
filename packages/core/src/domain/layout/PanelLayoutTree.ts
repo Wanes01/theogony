@@ -3,10 +3,10 @@ import type {
   GroupNode,
   LayoutNode,
   PanelNode,
-  PanelView,
 } from "@core/domain/layout/types";
 import { IllegalArgumentError, IllegalStateError } from "@core/errors";
 import { newId, type GroupId, type PanelId } from "@core/ids";
+import type { PanelView } from "@core/domain/panel/types";
 import {
   clearSlaveReferences,
   collapseGroup,
