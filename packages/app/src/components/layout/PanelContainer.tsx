@@ -1,5 +1,5 @@
 import type { PanelNode } from "@core/domain/layout/types";
-import { useLayoutActions } from "@components/panels/PanelLayout";
+import { useLayoutActions } from "@components/layout/PanelLayout";
 import Card from "@components/ui/cards/Card";
 import type { MenuAction } from "@components/menu/types";
 import { usePopover } from "@components/menu/usePopover";

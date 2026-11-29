@@ -5,9 +5,9 @@ import {
   type Layout,
 } from "react-resizable-panels";
 import type { GroupNode } from "@core/domain/layout/types";
-import { LayoutNodeView } from "@components/panels/LayoutNodeView";
-import { useLayoutActions } from "@components/panels/PanelLayout";
-import { ResizeHandle } from "@components/panels/ResizeHandle";
+import { LayoutNodeView } from "@components/layout/LayoutNodeView";
+import { useLayoutActions } from "@components/layout/PanelLayout";
+import { ResizeHandle } from "@components/layout/ResizeHandle";
 
 interface GroupViewProps {
   readonly group: GroupNode;

@@ -1,6 +1,6 @@
 import type { WorkSpaceTab } from "@components/workspace/types";
 import WorkSpaceTabs from "@components/workspace/WorkSpaceTabs";
-import PanelLayout from "@components/panels/PanelLayout";
+import PanelLayout from "@components/layout/PanelLayout";
 
 const mockTabs: WorkSpaceTab[] = [
   {

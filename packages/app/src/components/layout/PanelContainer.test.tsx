@@ -2,7 +2,7 @@
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import PanelLayout from "@components/panels/PanelLayout";
+import PanelLayout from "@components/layout/PanelLayout";
 
 (
   globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
