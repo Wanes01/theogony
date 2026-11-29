@@ -130,7 +130,7 @@ type Position = "before" | "after";
  */
 class PanelLayoutTreeImpl implements PanelLayoutTree {
   private static readonly MAX_TREE_DEPTH = 3;
-  private static readonly MAX_GROUP_CHILDREN = 4;
+  private static readonly MAX_GROUP_CHILDREN = 3;
   private static readonly NEW_PANEL_DEFAULT_SIZE = 50;
   private readonly _root: LayoutNode;
   private readonly _ids: IdGenerators;
