@@ -5,6 +5,7 @@ import type { MenuAction } from "@components/menu/types";
 import { usePopover } from "@components/menu/usePopover";
 import DropdownMenu from "@components/menu/DropdownMenu";
 import { useTranslation } from "react-i18next";
+import { getPanelRenderableContent } from "@components/panels";
 
 interface PanelContainerProps {
   readonly panel: PanelNode;
@@ -50,6 +51,8 @@ export function PanelContainer({ panel }: PanelContainerProps) {
 
   return (
     <Card ref={popover.ref} className="h-full">
+      {getPanelRenderableContent(panel.view)}
+      {/* Pop up menu */}
       <div
         className="flex h-full w-full flex-col"
         onContextMenu={(e) => {
