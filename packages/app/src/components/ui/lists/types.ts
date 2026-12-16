@@ -1,4 +1,4 @@
-import type { Icon } from "../icons/types";
+import type { Icon } from "@icons/types";
 
 export interface ListItem {
   id: string;
