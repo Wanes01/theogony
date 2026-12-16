@@ -1,18 +1,12 @@
-import type { ReactNode, Ref } from "react";
+import type { ComponentProps } from "react";
 
-interface CardProps {
-  readonly children: ReactNode;
-  readonly className?: string;
-  ref?: Ref<HTMLDivElement>;
-}
+type CardProps = ComponentProps<"div">;
 
-export default function Card({ children, className = "", ref }: CardProps) {
+export default function Card({ className = "", ...props }: CardProps) {
   return (
     <div
-      ref={ref}
+      {...props}
       className={`flex flex-col transition-colors rounded-lg border border-zinc-300 bg-white font-medium shadow-sm px-2 py-1 ${className}`}
-    >
-      {children}
-    </div>
+    />
   );
 }

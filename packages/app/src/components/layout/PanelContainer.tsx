@@ -1,8 +1,8 @@
+import { useCallback, useState } from "react";
 import type { PanelNode } from "@core/domain/layout/types";
 import { useLayoutActions } from "@components/layout/PanelLayout";
 import Card from "@components/ui/cards/Card";
-import type { MenuAction } from "@components/menu/types";
-import { usePopover } from "@components/menu/usePopover";
+import type { MenuAction, MenuPosition } from "@components/menu/types";
 import DropdownMenu from "@components/menu/DropdownMenu";
 import { useTranslation } from "react-i18next";
 import { getPanelRenderableContent } from "@components/panels";
@@ -13,7 +13,8 @@ interface PanelContainerProps {
 
 /** A single panel (a leaf in a LayoutPanelTree) */
 export function PanelContainer({ panel }: PanelContainerProps) {
-  const popover = usePopover();
+  const [menuPosition, setMenuPosition] = useState<MenuPosition | null>(null);
+  const closeMenu = useCallback(() => setMenuPosition(null), []);
   const { canSplit, split, deletePanel, isRoot } = useLayoutActions();
 
   const { t } = useTranslation("panelActions");
@@ -50,21 +51,19 @@ export function PanelContainer({ panel }: PanelContainerProps) {
   ];
 
   return (
-    <Card ref={popover.ref} className="h-full">
+    <Card
+      data-panel-id={panel.id}
+      className="h-full"
+      onContextMenu={(e) => {
+        e.preventDefault();
+        setMenuPosition({ x: e.clientX, y: e.clientY });
+      }}
+    >
       {getPanelRenderableContent(panel.view)}
-      {/* Pop up menu */}
-      <div
-        className="flex h-full w-full flex-col"
-        onContextMenu={(e) => {
-          e.preventDefault();
-          popover.openAt(e.clientX, e.clientY);
-        }}
-      ></div>
       <DropdownMenu
-        open={popover.isOpen}
-        onClose={popover.close}
+        position={menuPosition}
+        onClose={closeMenu}
         actions={panelMenuActions}
-        position={popover.position}
       />
     </Card>
   );
