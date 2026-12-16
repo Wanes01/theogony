@@ -1,5 +1,6 @@
 import "i18next";
 import workspace from "./locales/it/workspace.json";
+import panelActions from "./locales/it/panelActions.json";
 
 declare module "i18next" {
   interface CustomTypeOptions {
