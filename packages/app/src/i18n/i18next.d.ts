@@ -1,6 +1,6 @@
 import "i18next";
 import workspace from "./locales/it/workspace.json";
-import panelActions from "./locales/it/panelActions.json";
+import panels from "./locales/it/panels.json";
 
 declare module "i18next" {
   interface CustomTypeOptions {
@@ -8,7 +8,7 @@ declare module "i18next" {
     defaultNS: "common";
     resources: {
       workspace: typeof workspace;
-      panelActions: typeof panelActions;
+      panels: typeof panels;
     };
   }
 }

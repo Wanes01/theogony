@@ -6,35 +6,31 @@ import type { ListItem } from "@components/ui/lists/types";
 import { Icons } from "@icons";
 
 type DisplayablePanelType = Exclude<PanelView["type"], "empty">;
+type EmptyPanelListItem = Omit<ListItem, "label" | "description" | "id"> & {
+  id: DisplayablePanelType;
+};
 
-export const emptyPanelListItems: Record<DisplayablePanelType, ListItem> = {
+export const emptyPanelListItems: Record<
+  DisplayablePanelType,
+  EmptyPanelListItem
+> = {
   document: {
     id: "document",
-    label: "Documento",
-    description: "Crea un nuovo documento o modificane uno esistente.",
     icon: Icons.Document,
     onSelect: () => {},
   },
   timeline: {
     id: "timeline",
-    label: "Linea temporale",
-    description:
-      "Visualizza la linea temporale della tua storia in base agli eventi avvenuti.",
     icon: Icons.Timeline,
     onSelect: () => {},
   },
   graph: {
     id: "graph",
-    label: "Grafico",
-    description:
-      "Visualizza tutti i collegamenti e riferimenti presenti tra i documenti della tua storia.",
     icon: Icons.Graph,
     onSelect: () => {},
   },
   map: {
     id: "map",
-    label: "Mappa",
-    description: "Crea o modifica una mappa in cui si svolge la tua storia.",
     icon: Icons.Map,
     onSelect: () => {},
   },

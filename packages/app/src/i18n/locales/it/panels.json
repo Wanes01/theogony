@@ -1,0 +1,24 @@
+{
+  "splitVertically": "Dividi verticalmente il pannello",
+  "splitHorizontally": "Dividi orizzontalmente il pannello",
+  "deletePanel": "Elimina il pannello",
+  "emptySelection": {
+    "selectionTitle": "Cosa deve mostrare questo pannello?",
+    "document": {
+      "label": "Documento",
+      "description": "Crea un nuovo documento o modificane uno esistente."
+    },
+    "timeline": {
+      "label": "Linea temporale",
+      "description": "Visualizza la linea temporale della tua storia in base agli eventi avvenuti."
+    },
+    "graph": {
+      "label": "Grafico",
+      "description": "Visualizza tutti i collegamenti e riferimenti presenti tra i documenti della tua storia."
+    },
+    "map": {
+      "label": "Mappa",
+      "description": "Crea o modifica una mappa in cui si svolge la tua storia."
+    }
+  }
+}

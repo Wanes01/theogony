@@ -1,0 +1,24 @@
+{
+  "splitVertically": "Split panel vertically",
+  "splitHorizontally": "Split panel horizontally",
+  "deletePanel": "Delete panel",
+  "emptySelection": {
+    "selectionTitle": "What should this panel display?",
+    "document": {
+      "label": "Document",
+      "description": "Create a new document or edit an existing one."
+    },
+    "timeline": {
+      "label": "Timeline",
+      "description": "View the timeline of your story based on events that have occurred."
+    },
+    "graph": {
+      "label": "Graph",
+      "description": "View all links and references between documents in your story."
+    },
+    "map": {
+      "label": "Map",
+      "description": "Create or edit a map where your story takes place."
+    }
+  }
+}

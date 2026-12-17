@@ -17,7 +17,7 @@ export function PanelContainer({ panel }: PanelContainerProps) {
   const closeMenu = useCallback(() => setMenuPosition(null), []);
   const { canSplit, split, deletePanel, isRoot } = useLayoutActions();
 
-  const { t } = useTranslation("panelActions");
+  const { t } = useTranslation("panels");
 
   const forbiddenRootActions: MenuAction[] = [
     {
