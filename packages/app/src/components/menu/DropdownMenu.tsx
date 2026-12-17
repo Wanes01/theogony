@@ -104,7 +104,7 @@ function OpenMenu({
         <ul
           ref={refs.setFloating}
           style={floatingStyles}
-          className={`z-50 w-max min-w-40 divide-y divide-gray-200 rounded-lg border border-gray-200 bg-white shadow-lg outline-none ${className}`}
+          className={`z-50 w-max flex flex-col gap-1 p-1 min-w-40 rounded-lg border border-gray-200 bg-white shadow-lg outline-none ${className}`}
           {...getFloatingProps({
             // the portal still bubbles React events to the opener: keep them here
             onContextMenu: (e) => {
@@ -114,7 +114,11 @@ function OpenMenu({
           })}
         >
           {actions.map((action, index) => (
-            <li key={action.label} role="none">
+            <li
+              key={action.label}
+              role="none"
+              className="border rounded-lg border-gray-200 overflow-hidden"
+            >
               <button
                 type="button"
                 role="menuitem"
@@ -122,7 +126,7 @@ function OpenMenu({
                 ref={(node) => {
                   itemsRef.current[index] = node;
                 }}
-                className="w-full px-3 py-2 text-left text-sm outline-none hover:bg-gray-100 focus:bg-gray-100"
+                className="cursor-pointer w-full px-3 py-2 text-left text-sm outline-none hover:bg-gray-100 focus:bg-gray-100 transition-all"
                 {...getItemProps({
                   onClick: () => {
                     action.onClick();
