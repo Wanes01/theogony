@@ -6,7 +6,7 @@ interface ListProps {
 
 export default function List({ items }: ListProps) {
   return (
-    <ul className="flex flex-col gap-2 p-1 max-w-150">
+    <ul className="flex flex-col gap-2 p-1 max-w-150 select-none">
       {items.map((item) => (
         <li
           key={item.id}
