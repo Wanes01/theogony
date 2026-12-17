@@ -4,7 +4,6 @@ import type { DocumentId, MapId } from "@core/ids";
 export type PanelView =
   | { type: "empty" }
   | { type: "document"; documentId: DocumentId }
-  | { type: "image" }
   | { type: "timeline" }
   | { type: "graph" }
   | { type: "map"; mapId: MapId };
