@@ -10,31 +10,28 @@ type EmptyPanelListItem = Omit<ListItem, "label" | "description" | "id"> & {
   id: DisplayablePanelType;
 };
 
-export const emptyPanelListItems: Record<
-  DisplayablePanelType,
-  EmptyPanelListItem
-> = {
-  document: {
+export const emptyPanelListItems: EmptyPanelListItem[] = [
+  {
     id: "document",
     icon: Icons.Document,
     onSelect: () => {},
   },
-  timeline: {
+  {
     id: "timeline",
     icon: Icons.Timeline,
     onSelect: () => {},
   },
-  graph: {
+  {
     id: "graph",
     icon: Icons.Graph,
     onSelect: () => {},
   },
-  map: {
+  {
     id: "map",
     icon: Icons.Map,
     onSelect: () => {},
   },
-};
+];
 
 export function getPanelRenderableContent(view: PanelView): ReactNode {
   switch (view.type) {

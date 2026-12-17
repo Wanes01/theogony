@@ -5,7 +5,7 @@ import type { ListItem } from "@components/ui/lists/types";
 
 export default function EmptyPanel() {
   const { t } = useTranslation("panels");
-  const items: ListItem[] = Object.values(emptyPanelListItems).map((item) => ({
+  const items: ListItem[] = emptyPanelListItems.map((item) => ({
     ...item,
     label: t(`emptySelection.${item.id}.label`),
     description: t(`emptySelection.${item.id}.description`),
